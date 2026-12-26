@@ -24,12 +24,14 @@ export interface InternshipEntry {
   title: string;
   organization: string;
   period: string;
+  certificateUrl?: string;
   bullets: string[];
 }
 
 export interface CertificationEntry {
   name: string;
   issuer: string;
+  verifyUrl?: string;
 }
 
 export interface ResumeData {
@@ -42,8 +44,8 @@ export interface ResumeData {
   linkedinUrl: string;
   githubLabel: string;
   githubUrl: string;
-  hackerrankLabel: string;
-  hackerrankUrl: string;
+  leetcodeLabel: string;
+  leetcodeUrl: string;
   portfolioLabel: string;
   portfolioUrl: string;
   summary: string;
@@ -68,8 +70,8 @@ export const resumeData: ResumeData = {
   linkedinUrl: 'https://www.linkedin.com/in/yagnanarayna/',
   githubLabel: 'GitHub',
   githubUrl: 'https://github.com/yagna-dev',
-  hackerrankLabel: 'HackerRank',
-  hackerrankUrl: 'https://www.hackerrank.com/profile/24A31A05IB',
+  leetcodeLabel: 'LeetCode',
+  leetcodeUrl: 'https://leetcode.com/u/24A31A05IB/',
   portfolioLabel: 'Portfolio',
   portfolioUrl: 'https://yagna-portfolio-omega.vercel.app/',
   summary:
@@ -163,6 +165,8 @@ export const resumeData: ResumeData = {
       title: 'AI for Sustainability Virtual Internship',
       organization: '1M1B & IBM SkillsBuild',
       period: 'May - July 2025',
+      certificateUrl:
+        'https://drive.google.com/file/d/1stV8MwO0rCTlC7fipg5K6B7vYQ8T0lp1/view?usp=drivesdk',
       bullets: [
         'Applied artificial intelligence concepts to analyze and construct predictive models for environmental data metrics.',
       ],
@@ -171,6 +175,8 @@ export const resumeData: ResumeData = {
       title: 'ServiceNow Virtual Internship Program',
       organization: 'ServiceNow',
       period: 'May - July 2025',
+      certificateUrl:
+        'https://drive.google.com/file/d/1LXIC4b24li3DPEv0q4sk795BSNFgwFRy/view?usp=drivesdk',
       bullets: [
         'Configured ITSM modules and explored automated enterprise cloud workflows on the ServiceNow platform.',
       ],
@@ -179,6 +185,8 @@ export const resumeData: ResumeData = {
       title: 'Quantum Computing & AWS Cloud Cohort',
       organization: 'CSC India / AWS',
       period: 'May - July 2025',
+      certificateUrl:
+        'https://drive.google.com/file/d/1h62Av6MwOtzrJ4iFP8WB8gqYKDqaeeCg/view?usp=drivesdk',
       bullets: [
         'Studied core quantum algorithms and explored AWS cloud infrastructure for hosting scalable web applications.',
       ],
@@ -189,28 +197,40 @@ export const resumeData: ResumeData = {
       {
         name: 'Salesforce Platform Developer I',
         issuer: 'Salesforce (2026)',
+        verifyUrl:
+          'https://drive.google.com/file/d/1LcAeeARveVlBcz-RKdCGFyCPrpxG9rRU/view?usp=drivesdk',
       },
       {
         name: 'Alteryx Designer Advanced Certification',
         issuer: 'Alteryx (2026)',
+        verifyUrl:
+          'https://drive.google.com/file/d/1aqY3KmjUlE0bWabwAdjnFR5jGre2hAfr/view?usp=drivesdk',
       },
       {
         name: 'Nasscom RDBMS for Data Science',
         issuer: 'FutureSkills Prime (2026)',
+        verifyUrl:
+          'https://drive.google.com/file/d/1BYCWjJpzFdINV1uypEFHO3LscOYImp2R/view?usp=drivesdk',
       },
     ],
     right: [
       {
         name: 'Microsoft Certified: Fabric Data Engineer Associate',
         issuer: 'Microsoft (2026)',
+        verifyUrl:
+          'https://drive.google.com/file/d/1A024TWMrXy5onV6zHV5oG6owymy-128k/view?usp=drivesdk',
       },
       {
         name: 'Python for Data Science',
         issuer: 'NPTEL (2025)',
+        verifyUrl:
+          'https://drive.google.com/file/d/1RHK77jgwBBZuz_9f6ezIPaIgRvudyvRf/view?usp=drivesdk',
       },
       {
         name: 'Privacy & Security in Online Social Media',
         issuer: 'NPTEL (2026)',
+        verifyUrl:
+          'https://drive.google.com/file/d/1FB7FlTLLn9YEQspXVUlpr7C-4k_HwPES/view?usp=drivesdk',
       },
     ],
   },
@@ -226,7 +246,7 @@ export function formatResumePlainText(data: ResumeData): string {
   const lines: string[] = [
     data.name,
     data.role,
-    `${data.email} | ${data.phone} | ${data.location} | ${data.linkedinUrl} | ${data.githubUrl} | ${data.hackerrankUrl} | ${data.portfolioUrl}`,
+    `${data.email} | ${data.phone} | ${data.location} | ${data.linkedinUrl} | ${data.githubUrl} | ${data.leetcodeUrl} | ${data.portfolioUrl}`,
     '',
     'PROFESSIONAL SUMMARY',
     data.summary,
@@ -248,16 +268,19 @@ export function formatResumePlainText(data: ResumeData): string {
     '',
     'VIRTUAL INTERNSHIPS',
     ...data.internships.flatMap((item) => [
-      `${item.title} | ${item.organization} (${item.period})`,
+      `${item.title} | ${item.organization} (${item.period})${item.certificateUrl ? ` | Certificate: ${item.certificateUrl}` : ''}`,
       ...item.bullets.map((bullet) => `- ${bullet}`),
     ]),
     '',
     'CERTIFICATIONS',
     ...data.certifications.left.map((cert, idx) => {
       const right = data.certifications.right[idx];
-      return right
-        ? `${cert.name} - ${cert.issuer} | ${right.name} - ${right.issuer}`
-        : `${cert.name} - ${cert.issuer}`;
+      const leftText = `${cert.name} - ${cert.issuer}${cert.verifyUrl ? ` (Verify: ${cert.verifyUrl})` : ''}`;
+      if (!right) {
+        return leftText;
+      }
+      const rightText = `${right.name} - ${right.issuer}${right.verifyUrl ? ` (Verify: ${right.verifyUrl})` : ''}`;
+      return `${leftText} | ${rightText}`;
     }),
     '',
     'ACHIEVEMENTS',

@@ -236,7 +236,7 @@ export default function App() {
                 •
               </span>
               <a
-                href={resumeData.hackerrankUrl}
+                href={resumeData.leetcodeUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-[3.5px] font-medium text-[#1d4ed8] no-underline hover:underline"
@@ -247,13 +247,9 @@ export default function App() {
                   fill="currentColor"
                   className="h-[10.5px] w-[10.5px] shrink-0 text-[#1d4ed8]"
                 >
-                  <path
-                    fillRule="evenodd"
-                    clipRule="evenodd"
-                    d="M12 0c1.285 0 9.75 4.886 10.392 6 .645 1.115.645 10.885 0 12S13.287 24 12 24s-9.75-4.885-10.395-6c-.641-1.115-.641-10.885 0-12C2.25 4.886 10.715 0 12 0zm2.295 6.799c-.141 0-.258.115-.258.258v3.875H9.963V6.908h.701c.141 0 .254-.115.254-.258 0-.094-.049-.176-.123-.221L9.223 4.92c-.129-.127-.335-.127-.463 0L7.188 6.429a.255.255 0 0 0-.124.221c0 .143.114.258.255.258h.704l.008 10.035c0 .145.111.258.254.258h1.492c.142 0 .259-.113.259-.258v-4.005h4.074v4.155h-.702c-.141 0-.256.113-.256.258 0 .092.049.176.121.221l1.573 1.509c.129.127.335.127.463 0l1.572-1.509a.254.254 0 0 0 .123-.221c0-.145-.113-.258-.254-.258h-.703l-.008-10.035c0-.143-.114-.258-.256-.258h-1.494z"
-                  />
+                  <path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414.003-1.955a1.378 1.378 0 0 0-1.951-.003l-2.396 2.392a3.021 3.021 0 0 1-4.205.038l-.02-.019-4.276-4.193c-.652-.64-.972-1.469-.948-2.263a2.68 2.68 0 0 1 .066-.523 2.545 2.545 0 0 1 .619-1.164L9.13 8.114c1.058-1.134 3.204-1.27 4.43-.278l3.501 2.831c.593.48 1.461.387 1.94-.207a1.384 1.384 0 0 0-.207-1.943l-3.5-2.831c-.8-.647-1.766-1.045-2.774-1.202l2.015-2.158A1.384 1.384 0 0 0 13.483 0zm-2.866 12.815a1.38 1.38 0 0 0-1.38 1.382 1.38 1.38 0 0 0 1.38 1.382H20.79a1.38 1.38 0 0 0 1.38-1.382 1.38 1.38 0 0 0-1.38-1.382z" />
                 </svg>
-                <span>{resumeData.hackerrankLabel}</span>
+                <span>{resumeData.leetcodeLabel}</span>
               </a>
               <span aria-hidden="true" className="text-[#64748b]">
                 •
@@ -389,9 +385,21 @@ export default function App() {
                       </span>
                       <TagBadge label={internship.organization} />
                     </div>
-                    <span className="shrink-0 text-[10.2px] font-medium text-[#334155]">
-                      {internship.period}
-                    </span>
+                    <div className="flex shrink-0 items-center gap-[8px]">
+                      {internship.certificateUrl && (
+                        <a
+                          href={internship.certificateUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-[9.2px] leading-none font-medium text-[#1d4ed8] no-underline hover:underline"
+                        >
+                          [Certificate]
+                        </a>
+                      )}
+                      <span className="shrink-0 text-[10.2px] font-medium text-[#334155]">
+                        {internship.period}
+                      </span>
+                    </div>
                   </div>
                   <BulletList items={internship.bullets} />
                 </div>
@@ -402,23 +410,47 @@ export default function App() {
           {/* Certifications */}
           <section className="mb-[8.5px]">
             <SectionHeading title="Certifications" />
-            <div className="grid grid-cols-[0.94fr_1.18fr] gap-x-[14px]">
+            <div className="grid grid-cols-[0.98fr_1.14fr] gap-x-[12px]">
               {certRows.map((row) => (
                 <div key={row.left.name} className="contents">
                   <div className="flex items-baseline justify-between gap-2 border-b border-[#e2e8f0] py-[2.6px]">
-                    <span className="text-[10.1px] leading-[1.24] font-bold text-[#0f172a]">
-                      {row.left.name}
+                    <span className="inline-flex min-w-0 items-baseline gap-[4px]">
+                      <span className="text-[10px] leading-[1.24] font-bold text-[#0f172a]">
+                        {row.left.name}
+                      </span>
+                      {row.left.verifyUrl && (
+                        <a
+                          href={row.left.verifyUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="shrink-0 text-[8.8px] leading-none font-medium text-[#1d4ed8] no-underline hover:underline"
+                        >
+                          [Verify]
+                        </a>
+                      )}
                     </span>
-                    <span className="shrink-0 text-[9.5px] leading-[1.24] text-[#475569]">
+                    <span className="shrink-0 text-[9.4px] leading-[1.24] text-[#475569]">
                       {row.left.issuer}
                     </span>
                   </div>
                   {row.right ? (
                     <div className="flex items-baseline justify-between gap-2 border-b border-[#e2e8f0] py-[2.6px]">
-                      <span className="text-[10.1px] leading-[1.24] font-bold text-[#0f172a]">
-                        {row.right.name}
+                      <span className="inline-flex min-w-0 items-baseline gap-[4px]">
+                        <span className="text-[10px] leading-[1.24] font-bold text-[#0f172a]">
+                          {row.right.name}
+                        </span>
+                        {row.right.verifyUrl && (
+                          <a
+                            href={row.right.verifyUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="shrink-0 text-[8.8px] leading-none font-medium text-[#1d4ed8] no-underline hover:underline"
+                          >
+                            [Verify]
+                          </a>
+                        )}
                       </span>
-                      <span className="shrink-0 text-[9.5px] leading-[1.24] text-[#475569]">
+                      <span className="shrink-0 text-[9.4px] leading-[1.24] text-[#475569]">
                         {row.right.issuer}
                       </span>
                     </div>
